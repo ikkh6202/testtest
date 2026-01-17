@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- 디버그용 콘솔 끄기 -->
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+  </PropertyGroup>
+
+  <!-- Release 배포 전용 설정 -->
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+
+    <!-- ★ 이게 매우 중요 -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <!-- 완전 독립 실행 -->
+    <SelfContained>true</SelfContained>
+
+    <!-- 단일 exe -->
+    <PublishSingleFile>true</PublishSingleFile>
+
+    <!-- 압축 해제 방식 안정화 -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+    <!-- 미리 컴파일 (실행 안정성 ↑) -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+
+    <!-- WinForms + NAudio 안정성 -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+
+    <!-- 디버깅 정보 제거 -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>
